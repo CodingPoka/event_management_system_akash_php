@@ -54,6 +54,7 @@ Author: CLASSIC EVENTS
 							@session_start();
 							if(isset($_SESSION['uname']))
 							{
+										echo "<a href='booking_history.php'><button class='btn default'>BOOKING HISTORY</button></a> ";
 										echo "<a href='gallery.php'><button class='btn default'>BOOK YOUR EVENT </button></a> ";
 										echo "<a href='logout.php'><button class='btn warning'>LOGOUT</button></a>";
 							}

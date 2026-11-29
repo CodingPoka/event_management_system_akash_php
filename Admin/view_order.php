@@ -21,11 +21,11 @@
 							</tr>
 						</thead>";
 						
-				while($q = mysqli_fetch_row($list))
+				while($q = mysqli_fetch_assoc($list))
 				{
-					echo '<tbody><tr> <td><span class="badge">'.$q[0].'</span></td><td>'.$q[1].'</td><td>'.$q[2].'</td><td>'.$q[3].'</td><td><img src="../images/'.$q[4].'" height="150" width="220"></td><td>'.$q[5].'</td><td>'.$q[6].'</td><td>'.$q[7].'</td><td>';
+					echo '<tbody><tr> <td><span class="badge">'.$q['id'].'</span></td><td>'.$q['nm'].'</td><td>'.$q['email'].'</td><td>'.$q['mo'].'</td><td><img src="../images/'.$q['theme'].'" height="150" width="220"></td><td>'.$q['thm_nm'].'</td><td>'.$q['price'].'</td><td>'.$q['date'].'</td><td>';
 				?>
-				<a href="delete_book.php?id=<?php echo $q[0];?>" onClick="return  confirm('Do you want to Delete Y/N')"><u>Delete</u></a></td></tr><?php } ?>
+				<a href="delete_book.php?id=<?php echo $q['id'];?>" onClick="return  confirm('Do you want to Delete Y/N')"><u>Delete</u></a></td></tr><?php } ?>
 				</tbody></table></div></div></div>";
 		<?php
 				include_once("footer.php");

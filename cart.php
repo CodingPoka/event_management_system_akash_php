@@ -33,13 +33,14 @@ if (isset($_POST['submit'])) {
     } else {
 
         $bookingSuccess = true;
+        $loggedUser = $_SESSION['uname'] ?? '';
 
         // Insert each temporary cart item into booking
         $stmt = mysqli_prepare(
             $con,
             "INSERT INTO booking
-            (nm, email, mo, theme, thm_nm, price, date)
-            VALUES (?, ?, ?, ?, ?, ?, ?)"
+            (unm, nm, email, mo, theme, thm_nm, price, date)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
         );
 
         foreach ($cartItems as $item) {
@@ -50,7 +51,8 @@ if (isset($_POST['submit'])) {
 
             mysqli_stmt_bind_param(
                 $stmt,
-                "ssissds",
+                "sssissds",
+                $loggedUser,
                 $customerName,
                 $email,
                 $mobile,
